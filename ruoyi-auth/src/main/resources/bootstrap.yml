@@ -13,14 +13,17 @@ spring:
   cloud:
     nacos:
       discovery:
+        #命名空间
+        namespace: 6e28d9ac-64d3-4610-a9c1-a1cc4c731834
         # 服务注册地址
-        server-addr: 127.0.0.1:8848
+        server-addr: 121.4.54.198:8848
       config:
+        #命名空间
+        namespace: 6e28d9ac-64d3-4610-a9c1-a1cc4c731834
         # 配置中心地址
-        server-addr: 127.0.0.1:8848
+        server-addr: 121.4.54.198:8848
   config:
     # 配置文件格式
     file-extension: yml
     import:
       - nacos:application-${spring.profiles.active}.${spring.config.file-extension}
-      - nacos:${spring.application.name}-${spring.profiles.active}.${spring.config.file-extension}
